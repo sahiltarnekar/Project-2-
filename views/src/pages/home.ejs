@@ -1,0 +1,49 @@
+<%- include('../layout/headerSection.ejs') %>
+<%- include('../layout/header.ejs') %>
+
+<main>
+
+  <!-- HERO / INTRO SECTION -->
+  <section class="container my-5 text-center text-light">
+    <h1 class="display-5 fw-bold mb-3">
+      Learn. Build. Grow.
+    </h1>
+    <p class="lead text-secondary mx-auto" style="max-width:700px;">
+      We help students and developers master modern web technologies
+      through practical learning, real-world projects, and industry-ready skills.
+    </p>
+  </section>
+
+  <!-- CARDS SECTION -->
+  <section class="container my-5">
+    <div class="row g-5">
+
+      <% homeContent.forEach((ele) => { %>
+        <div class="col-lg-4 col-md-6">
+          <div class="card bg-dark text-light shadow border-0 h-100 overflow-hidden">
+
+            <div class="position-relative">
+              <img
+                src="<%= ele.img %>"
+                class="card-img-top"
+                alt="<%= ele.name %>"
+                style="height:200px; object-fit:cover;"
+              />
+              <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"></div>
+            </div>
+
+            <div class="card-body">
+              <h5 class="card-title"><%= ele.name %></h5>
+              <p class="card-text"><%= ele.des %></p>
+            </div>
+
+          </div>
+        </div>
+      <% }) %>
+
+    </div>
+  </section>
+
+</main>
+
+<%- include('../layout/footer.ejs') %>

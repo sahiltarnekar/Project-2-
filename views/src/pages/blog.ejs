@@ -1,0 +1,30 @@
+<%- include('../layout/headerSection.ejs') %>
+<%- include('../layout/header.ejs') %>
+
+<section class="container my-5">
+  <h2 class="text-center text-light mb-4">Latest Blogs</h2>
+
+  <div class="row g-4">
+
+    <% blogContent.forEach((blog) => { %>
+      <div class="col-md-4">
+        <div class="card bg-dark text-light border-0 shadow h-100">
+
+          <img src="<%= blog.image %>"
+               class="card-img-top"
+               alt="<%= blog.title %>"
+               style="height:200px; object-fit:cover;">
+
+          <div class="card-body">
+            <h5 class="card-title"><%= blog.title %></h5>
+            <p class="card-text"><%= blog.description %></p>
+          </div>
+
+        </div>
+      </div>
+    <% }) %>
+
+  </div>
+</section>
+
+<%- include('../layout/footer.ejs') %>

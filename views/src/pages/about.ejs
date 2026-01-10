@@ -1,0 +1,27 @@
+<%- include('../layout/headerSection.ejs') %>
+<%- include('../layout/header.ejs') %>
+
+<section class="container my-5">
+  <% aboutContent.forEach((item, index) => { %>
+    <div class="row g-5 align-items-center mb-5
+      <%= index % 2 !== 0 ? 'flex-row-reverse' : '' %>">
+
+      <!-- Image -->
+      <div class="col-md-6">
+        <img src="<%= item.image %>"
+             class="img-fluid rounded shadow"
+             alt="<%= item.title %>">
+      </div>
+
+      <!-- Content -->
+      <div class="col-md-6 text-light bg-dark bg-opacity-75 p-4 rounded">
+        <h2><%= item.title %></h2>
+        <p><%= item.description %></p>
+      </div>
+
+    </div>
+  <% }) %>
+
+</section>
+
+<%- include('../layout/footer.ejs') %>

@@ -1,0 +1,27 @@
+<%- include('../layout/headerSection.ejs') %>
+<%- include('../layout/header.ejs') %>
+
+<section class="container my-5">
+
+
+  <% contactContent.forEach((contact) => { %>
+    <div class="row g-5 align-items-center">
+
+      <div class="col-md-6">
+        <img src="<%= contact.image %>"
+             class="img-fluid rounded shadow"
+             alt="<%= contact.title %>">
+      </div>
+
+      <div class="col-md-6 bg-dark bg-opacity-75 text-light p-4 rounded">
+        <h2><%= contact.title %></h2>
+        <p>Email: <%= contact.email %></p>
+        <p>Phone: <%= contact.phone %></p>
+      </div>
+
+    </div>
+  <% }) %>
+
+</section>
+
+<%- include('../layout/footer.ejs') %>
